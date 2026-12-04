@@ -26,13 +26,25 @@ export function TopBar() {
           is a fixed-width mono address, so without this the lockup and the
           Create tab push it off the edge below ~340px instead of giving up
           room. */}
-      <div className="mx-auto flex max-w-[1120px] items-center gap-4 px-5 py-3.5 sm:gap-7 sm:px-7">
+      {/* Tighter below `sm` than it was. Everything to the right of the lockup
+          refuses to shrink, so at 360px the row needed 325px of a 320px content
+          box; 12px gaps and 16px padding bring it back inside. Unchanged from
+          `sm` up. */}
+      <div className="mx-auto flex max-w-[1120px] items-center gap-3 px-4 py-3.5 sm:gap-5 sm:px-7 lg:gap-7">
         {/* The lockup is 26px tall, so the home link was a 26px target in a 57px
-            bar. It fills the bar's height now; nothing moves. */}
+            bar. It fills the bar's height now; nothing moves.
+
+            `shrink-0`, and this is the fix for a real defect: the lockup was the
+            only item in the row that could give, so it gave everything. Measured
+            disconnected — the state a first-time visitor is in — it was 36px wide
+            at 390px, 6px at 360px and 0px at 320px, while the wordmark kept
+            painting at its full width and ran across the Testnet chip. The
+            wordmark already hides below 380px by design; what was missing was
+            letting it keep its space above that. */}
         <Link
           href="/"
           aria-label="Showup home"
-          className="mr-1 flex min-h-11 min-w-0 items-center"
+          className="mr-1 flex min-h-11 shrink-0 items-center"
         >
           <Logo />
         </Link>
@@ -52,10 +64,16 @@ export function TopBar() {
 
         <Clock />
 
+        {/* Hidden below 360px. Four non-shrinking controls need 309px of a 288px
+            content box there, and this is the only one of them that is a
+            shortcut rather than something the screen depends on: the network
+            label is a safety claim, the connect button is the way in, and the
+            lockup is the way home. Creating an event is still one tap from the
+            home page. */}
         <Link
           href="/create"
           aria-current={pathname === "/create" ? "page" : undefined}
-          className={`shrink-0 text-sm transition-colors ${
+          className={`hidden shrink-0 text-sm transition-colors min-[360px]:inline ${
             pathname === "/create"
               ? "text-accent-soft"
               : "text-foreground hover:text-accent-soft"

@@ -34,11 +34,16 @@ export function Logo({ className = "" }: { className?: string }) {
   return (
     <span className={`flex items-center gap-2.5 ${className}`}>
       <LogoMark className="size-[26px] shrink-0 text-accent" />
-      {/* Below ~380px the wordmark, the Create tab and the wallet chip don't all
-          fit on one line, and the chip is the one that gets pushed off. The mark
-          on its own is still the home link, so this is the cheapest thing to
-          drop. Above that width nothing changes. */}
-      <span className="hidden font-display text-lg font-bold tracking-[-0.02em] text-foreground min-[380px]:inline">
+      {/* The wordmark, and the width it needs is measured rather than guessed.
+          Everything to its right — the network chip, the Create tab, the connect
+          button — refuses to shrink, and disconnected they come to 337px plus
+          gaps and padding. The threshold was 380px, which was not enough: at
+          390px the lockup wanted 102px of a 358px content box and the row
+          overflowed. 440px is where it genuinely fits.
+
+          The mark on its own is still the home link, so dropping the word is the
+          cheapest thing to do below that. */}
+      <span className="hidden font-display text-lg font-bold tracking-[-0.02em] text-foreground min-[440px]:inline">
         showup
       </span>
     </span>
