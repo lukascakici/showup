@@ -72,6 +72,15 @@ const EVENTS = {
 
 const WITH_RECORD = "GB7TWPUDTFK7TZCX2JEJW675KE4B2T5UPOLKNJGRDGRY5H7MYXLVNKCL";
 const WITHOUT_RECORD = "GBYT3TBN4FFMNP7RSG7KRTRK4HDHHKCXEVTLVLHMIC7DBQ3BN7WOV52K";
+/**
+ * A wallet carrying both profile claims, over a record it actually earned.
+ *
+ * It reserved, checked in and settled on Testnet before the handle and the
+ * Ethereum address were signed onto it — so the screenshot shows the claims
+ * where they belong, above a real turnout figure rather than above "the ledger
+ * has never seen this wallet".
+ */
+const WITH_PROFILE = "GBH7FTMAMPSCOD2RKHXHNUJ5PWSXS4BHNMCVYVC6BC5XGWB7WNLYO457";
 
 /**
  * Make a wallet the way a visitor with nothing installed makes one.
@@ -132,6 +141,15 @@ const SHOTS = [
   { id: "trust", path: "/trust", expect: /what we can and cannot do/i, full: true },
   { id: "record", path: `/u/${WITH_RECORD}`, expect: /show-up record/i, full: true },
   { id: "record-empty", path: `/u/${WITHOUT_RECORD}`, expect: /never seen this wallet/i, full: true },
+  // Waits on the claims themselves, not on the heading: the profile is a second
+  // Firestore read, so a shot that settled on "show-up record" could be taken
+  // before the one thing it exists to show had rendered.
+  {
+    id: "record-profile",
+    path: `/u/${WITH_PROFILE}`,
+    expect: /this wallet says/i,
+    full: true,
+  },
   { id: "record-bad-address", path: "/u/GBEDUGG", expect: /not a wallet address/i },
   { id: "event-missing", path: `/e/${"C".repeat(56)}`, expect: /no event here|couldn't load/i },
   {
