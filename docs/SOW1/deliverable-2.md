@@ -57,5 +57,5 @@ stellar contract invoke --network testnet \
 `Error(Contract, #3)`; `set_factory` from a non-admin is rejected before
 submission. The app itself has no code path that writes a score.
 
-Detail: [README](../../README.md#deliverable-2--the-on-chain-reputation-contract)
+Detail: [the repository README](../../README.md)
 · [deployments.md](../deployments.md#deliverable-2-evidence--a-score-rises-and-falls)

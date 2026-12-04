@@ -105,5 +105,5 @@ hour. That is the flow Deliverable 1 was built for, tested by strangers.
 [`web/scripts/collect-evidence.mjs`](../../web/scripts/collect-evidence.mjs)
 reads it off the chain; `npm run evidence -- <event>` from `web/` reproduces it.
 
-Detail: [README](../../README.md#deliverable-3--one-real-event-10-real-attendees-a-demo-video)
+Detail: [the repository README](../../README.md)
 · [deployments.md](../deployments.md#deliverable-3-evidence--one-real-run-12-wallets-11-check-ins)

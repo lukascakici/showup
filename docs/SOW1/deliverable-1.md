@@ -39,5 +39,5 @@ which is what a screenshot on its own leaves open. Event
 | Event factory | [`CD5AEMRB35FBZKO24562DRITAY337CMBXGF6HVSUDRKWHE4RKQLE7FCE`](https://stellar.expert/explorer/testnet/contract/CD5AEMRB35FBZKO24562DRITAY337CMBXGF6HVSUDRKWHE4RKQLE7FCE) |
 | Reputation ledger | [`CDFGVEIJDNCTGN2F6VN47QFDWTGTKJMBNBEETAWGZ5RV7GDYPEOLA3DJ`](https://stellar.expert/explorer/testnet/contract/CDFGVEIJDNCTGN2F6VN47QFDWTGTKJMBNBEETAWGZ5RV7GDYPEOLA3DJ) |
 
-Detail: [README](../../README.md#deliverable-1--a-deployed-multi-wallet-dapp-with-ci)
+Detail: [the repository README](../../README.md)
 · [deployments.md](../deployments.md#deliverable-1-evidence--the-app-itself-moves-money)
