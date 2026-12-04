@@ -930,6 +930,16 @@ authorised by a signature from the wallet itself.
 - **Clearing one field leaves the other alone**, which takes a `FieldValue.delete()`
   rather than a rewrite — a merge that writes `undefined` drops the sibling.
 
+| A record with both claims on it |
+| :--: |
+| ![A show-up record on a phone: the name Deniz, the chip "Can vouch somebody in", then "This wallet says" with @showup_demo and 0x742d…f44e, above 1 showed up, 0 didn't, 100% turnout](docs/screenshots/sow3/record-profile-phone.png) |
+
+That wallet reserved, checked in and settled on Testnet **before** the handle and
+the address were signed onto it, so the claims sit above a turnout figure it
+earned rather than above an empty record. The Ethereum address renders in the
+case it was typed in — that mixed case is the EIP-55 checksum, and it is the
+whole reason the field does not normalise.
+
 ---
 
 ## Tech stack

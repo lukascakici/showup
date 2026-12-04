@@ -193,6 +193,16 @@ addresses keep the case exactly as typed: mixed case there is EIP-55 checksum
 information, and this is a field people paste by hand, which is precisely when a
 checksum earns its place.
 
+| A live record carrying both claims |
+| :--: |
+| ![A show-up record: the name Deniz, "This wallet says" with @showup_demo and 0x742d…f44e, above 1 showed up, 0 didn't, 100% turnout](../screenshots/sow3/record-profile-phone.png) |
+
+[`GBH7FT…LYO457`](https://stellar.expert/explorer/testnet/account/GBH7FTMAMPSCOD2RKHXHNUJ5PWSXS4BHNMCVYVC6BC5XGWB7WNLYO457)
+on Testnet. It reserved, checked in and settled **before** the handle and the
+address were signed onto it, so the claims sit above a turnout figure it earned.
+The edit itself was authorised by a signature from that wallet — which proves it
+holds the Stellar account, and deliberately nothing more than that.
+
 ---
 
 ## Not finished
