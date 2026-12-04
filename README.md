@@ -59,6 +59,47 @@ and how it is tested.
 
 ---
 
+## Deployed contracts
+
+### Deployed contracts (Testnet)
+
+| What | Address |
+| :-- | :-- |
+| **Event factory** | [`CD5AEMRB35FBZKO24562DRITAY337CMBXGF6HVSUDRKWHE4RKQLE7FCE`](https://stellar.expert/explorer/testnet/contract/CD5AEMRB35FBZKO24562DRITAY337CMBXGF6HVSUDRKWHE4RKQLE7FCE) |
+| **Reputation ledger** | [`CDFGVEIJDNCTGN2F6VN47QFDWTGTKJMBNBEETAWGZ5RV7GDYPEOLA3DJ`](https://stellar.expert/explorer/testnet/contract/CDFGVEIJDNCTGN2F6VN47QFDWTGTKJMBNBEETAWGZ5RV7GDYPEOLA3DJ) |
+| **Event wasm hash** | `5f5e0ec548c2142f6c64427c666ecef71bfa31589f43cd3e02d82659db7d5d03` |
+| **Native XLM SAC** | `CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC` |
+
+### Deployed contracts (Mainnet)
+
+**Deployed 27.11.2026.** The same three binaries, byte for byte — the hashes below
+are the hashes above, which is the whole claim: what has been audited, analysed and
+run on Testnet for three engagements is what now holds real XLM.
+
+| What | Address |
+| :-- | :-- |
+| **Event factory** | [`CCJLDI57GNYKSMP75QTPLUYGJV6VXN2LBT2SEYWVDRLJSBMWWS6E5ZVJ`](https://stellar.expert/explorer/public/contract/CCJLDI57GNYKSMP75QTPLUYGJV6VXN2LBT2SEYWVDRLJSBMWWS6E5ZVJ) |
+| **Reputation ledger** | [`CBFOLND667UO3XLHCSBYHGZ4KE45F5BBFTX425I3PPTBVUJJ2SISWS6M`](https://stellar.expert/explorer/public/contract/CBFOLND667UO3XLHCSBYHGZ4KE45F5BBFTX425I3PPTBVUJJ2SISWS6M) |
+| **Event wasm hash** | `5f5e0ec548c2142f6c64427c666ecef71bfa31589f43cd3e02d82659db7d5d03` |
+| **Native XLM SAC** | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` |
+
+**These tables verify themselves.**
+[`scripts/check-wasm-hash.mjs`](scripts/check-wasm-hash.mjs) reads one per network
+and asks that network's live factory what it actually deploys, on every push, so a
+published hash cannot quietly drift out of date. A mismatch on either fails the
+build — and when the deliverable sections were lifted out of this page on
+05.12.2026, these tables went with them and CI said so within the minute.
+
+**Testnet is verified on every push; Mainnet wherever a Mainnet RPC is
+configured.** Mainnet has no free public endpoint, so on a runner without one the
+script says in its output that the Mainnet row was *not* checked, rather than
+passing silently.
+
+Every address, what each deployment cost, and how to reproduce it:
+**[docs/deployments.md](docs/deployments.md)**.
+
+---
+
 ## Tech stack
 
 - **[Next.js 16](https://nextjs.org)** (App Router) + **TypeScript**
