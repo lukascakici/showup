@@ -174,4 +174,19 @@ one place, and losing or compromising it is a single event. Three keys with a
 threshold of two survive losing any one of them and resist stealing any one of
 them. But it is **not what the sentence says**, and a reviewer comparing the
 document to the work should find that difference stated here rather than discover
-it themselves. It is an open item with the Chapter Lead.
+it themselves.
+
+That is what this section is for, and the substitution is checkable rather than
+asserted. Signers and thresholds are public ledger state, so anyone can read the
+live Mainnet admin back without a key:
+
+```bash
+curl -s https://horizon.stellar.org/accounts/GCHKQ5BIFT55QZMZFW5OMXN2MNWQP3GUFJWNHYV2PUEPOYI6RPYV2NOG \
+  | jq '{thresholds, signers: [.signers[] | {key, weight}]}'
+```
+
+Three signers at weight 1 and low, medium and high thresholds all at 2, read on
+05.12.2026. A hardware wallet proves nothing from the outside — the device is a
+claim about a drawer — whereas this is a fact the chain states itself. The
+refusals that show the threshold actually bites are in
+[deployments.md](../deployments.md#the-admin-an-account-no-single-key-can-move).
