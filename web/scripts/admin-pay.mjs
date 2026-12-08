@@ -39,6 +39,7 @@ import {
   Keypair,
   Networks,
   Operation,
+  StrKey,
   Transaction,
   TransactionBuilder,
 } from "@stellar/stellar-sdk";
@@ -160,9 +161,67 @@ async function build(destination, amount) {
   console.log(tx.toXDR());
 }
 
+/**
+ * Weigh the signatures already on an envelope against the account that has to
+ * accept them.
+ *
+ * **Counting signatures is not the same as counting weight**, and the gap
+ * between those two is a genuinely confusing afternoon: a 2-of-3 account was
+ * handed two signatures, reported "signatures on the envelope: 2", and the
+ * network still refused with `tx_bad_auth` — because neither key was a signer
+ * on the account, so the real weight was 0. Nothing in the flow said so until
+ * the submit failed, and the failure message blamed the wrong thing.
+ *
+ * A signature carries a 4-byte hint, the tail of its public key, so each one can
+ * be matched against the account's signer list without the secret. Best effort:
+ * Horizon is public and needs no credential, but `sign` must still work with no
+ * network at all, so a failure here is reported and ignored rather than fatal.
+ */
+async function weigh(tx) {
+  let account;
+  try {
+    account = await horizon.loadAccount(tx.source);
+  } catch {
+    return null; // offline, or an account that does not exist yet
+  }
+  const hex = (b) => Buffer.from(b.toXDR ? b.toXDR() : b).toString("hex");
+  const known = new Map(
+    account.signers.map((s) => [
+      Buffer.from(StrKey.decodeEd25519PublicKey(s.key).slice(-4)).toString("hex"),
+      s,
+    ]),
+  );
+  const rows = tx.signatures.map((sig) => known.get(hex(sig.hint)) ?? null);
+  return {
+    needed: account.thresholds.med_threshold,
+    weight: rows.reduce((n, s) => n + (s?.weight ?? 0), 0),
+    unknown: rows.filter((s) => s === null).length,
+    signers: account.signers,
+  };
+}
+
+/** Say where this envelope stands, in weight rather than in signature count. */
+function reportWeight(report) {
+  if (!report) {
+    console.error("couldn't reach Horizon to check the signers — signature weight unverified");
+    return;
+  }
+  const { weight, needed, unknown, signers } = report;
+  console.error(`signature weight: ${weight} of ${needed} required`);
+  if (unknown) {
+    console.error(
+      `\n${unknown} signature(s) are NOT from a signer on this account and count for nothing.\n` +
+        "This account accepts only:\n" +
+        signers.map((s) => `  ${s.key}  (weight ${s.weight})`).join("\n") +
+        "\nSigning with any other key adds bytes and no authority.",
+    );
+  }
+}
+
 async function sign(envelope) {
-  // Deliberately offline: parse, add a signature, print. A holder signs on their
-  // own machine and nothing here reaches for the network or a credential.
+  // The signing itself is offline: parse, add a signature, print. The weight
+  // check afterwards talks to Horizon, which is public and needs no credential —
+  // and when it cannot, it says so and the signature still stands.
   const tx = new Transaction(envelope, NET.passphrase);
   const secret = await askSecret("secret key (hidden): ");
   if (!/^S[A-Z2-7]{55}$/.test(secret)) die("That is not a Stellar secret key.");
@@ -171,12 +230,15 @@ async function sign(envelope) {
   tx.sign(keypair);
   console.error(`signed by: ${keypair.publicKey()}`);
   console.error(`signatures on the envelope: ${tx.signatures.length}`);
+  reportWeight(await weigh(tx));
   console.log(tx.toXDR());
 }
 
 async function send(envelope) {
   const tx = new Transaction(envelope, NET.passphrase);
   console.error(`signatures on the envelope: ${tx.signatures.length}`);
+  const report = await weigh(tx);
+  reportWeight(report);
   try {
     const res = await horizon.submitTransaction(tx);
     console.error(`\nsent: ${res.hash}`);
@@ -185,10 +247,18 @@ async function send(envelope) {
   } catch (err) {
     const codes = err?.response?.data?.extras?.result_codes;
     if (codes?.transaction === "tx_bad_auth") {
+      // Two different mistakes produce this one code, and telling somebody to
+      // re-chain the envelope when the real problem is a wrong key sends them
+      // round the loop again with the same result. The weight report above
+      // already knows which it is, so say that rather than guessing.
       die(
-        "Refused: tx_bad_auth — not enough signatures for this account's medium\n" +
-          "threshold. A 2-of-3 admin needs two. Have the second holder run `sign`\n" +
-          "on the envelope the first one produced, not on the unsigned original.",
+        report?.unknown
+          ? "Refused: tx_bad_auth — the signatures on this envelope are not from keys\n" +
+            "this account recognises, so they carry no weight. See the list above.\n" +
+            "Chaining the files correctly cannot fix it: the keys themselves are wrong."
+          : "Refused: tx_bad_auth — not enough signatures for this account's medium\n" +
+            "threshold. A 2-of-3 admin needs two. Have the second holder run `sign`\n" +
+            "on the envelope the first one produced, not on the unsigned original.",
       );
     }
     if (codes?.transaction === "tx_bad_auth_extra") {
