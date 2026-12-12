@@ -43,6 +43,32 @@ The event settled to `Finalized` and the reputation ledger recorded
 factory gate, the settlement and the atomic reputation write are all proven on
 Mainnet rather than assumed from Testnet.
 
+### An event created the way an organiser creates one
+
+The warm-up above was driven from the deployment wallet. On **08.12.2026** the
+first event was created the ordinary way — through
+[showup.click/create](https://showup.click/create), by a single-key wallet
+connecting a browser extension, with no CLI anywhere in it:
+
+| | |
+| :-- | :-- |
+| Event | [`CBOAQWZT…CGXPUEH7`](https://stellar.expert/explorer/public/contract/CBOAQWZT463M2PNPZT3MUEEOMZDK6CJRQ2TEEXMYQ2Z2ALHGCGXPUEH7) — *Welcome to the Mainnet* |
+| `create_event` | [`b8704b5c…`](https://stellar.expert/explorer/public/tx/b8704b5cc48caa7b1feb0dcc68db8606c00608bae75741f68ce9e93afd4987e5) |
+| Organiser | [`GBBHPJYH…MFCIDTL`](https://stellar.expert/explorer/public/account/GBBHPJYHGFN5UEFQCSQBS6J5FAL2UG4RAKJY545ESHSGBKMIKMFCIDTL) |
+| Cost to the organiser | **0.2193485 XLM** |
+
+That figure is the one worth keeping. Creating an event on Mainnet costs about a
+fifth of an XLM — the 36–106 XLM first-event bills measured on Testnet do not
+happen here, because Mainnet charges the code entry's rent at upload instead.
+The organiser who goes first is not the one who pays for the deployment.
+
+**The admin account cannot be the organiser, and finding that out was the useful
+part.** It is 2-of-3; a browser wallet signs once, the network wants two, and the
+site surfaces only `tx_bad_auth` because the refusal happens before the
+transaction is ever included. The fix is the one a real organiser needs anyway —
+an ordinary wallet of their own — which is why the event above is better evidence
+than one created from the keys that deployed the system.
+
 It was also run for a practical reason that turned out not to apply. On Testnet,
 the first event created from a freshly uploaded wasm costs 36–106 XLM against a
 median of about 0.5 — a bill that on Mainnet would land on a real organiser for
@@ -211,14 +237,26 @@ holds the Stellar account, and deliberately nothing more than that.
 rather than quietly omitted, because a page that reports only its completed items
 is not evidence of anything.
 
-**Waiting on an event that has not happened** — scheduled 02–04.12.2026:
+**An event with a guest list.** The engagement closed on 10.12.2026 with the
+mechanism deployed, proven and open to anyone, and with a Mainnet event standing
+on it — but no gathering was scheduled inside the month, so these four items wait
+on people rather than on code:
 
-- [ ] A real Mainnet event with real attendees, run to settlement, every
-      transaction hash recorded.
-- [ ] A real deposit arriving back in a real wallet.
-- [ ] The demo video.
-- [ ] The real-money confirmation screenshot, which only renders with a wallet
-      connected to a live Mainnet event.
+- [ ] A Mainnet event with attendees, run to settlement, every transaction hash
+      recorded.
+- [ ] A deposit arriving back in an attendee's own wallet.
+- [ ] A demo video of that run. *(The [15-second
+      overview](https://youtu.be/0s9vVx6JVSg) and the [full-flow
+      demo](https://youtu.be/QaT61imDXkk) from the earlier engagements both
+      stand.)*
+- [ ] The real-money confirmation screenshot, which renders only for a wallet
+      holding enough to reserve on a live Mainnet event.
+
+Everything they need is in place and costs about a fifth of an XLM to start:
+`create_event` works from an ordinary wallet through the site, and
+[`collect-evidence.mjs`](../../web/scripts/collect-evidence.mjs) prints the §6.1
+table straight from the chain — now with a Horizon fallback, so a table collected
+late is still complete after Soroban RPC has dropped its event log.
 
 **Scheduled for a later engagement:**
 

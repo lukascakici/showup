@@ -45,8 +45,9 @@ promise.
 | **Second** | [Admission, enforced on-chain](docs/SOW2/deliverable-1.md) | [A record worth reading](docs/SOW2/deliverable-2.md) | [A guest list built by vouching](docs/SOW2/deliverable-3.md) |
 | **Third** | [A deposit nobody can strand](docs/SOW3/deliverable-1.md) | [Audit readiness](docs/SOW3/deliverable-2.md) | [Mainnet, and the product around it](docs/SOW3/deliverable-3.md) |
 
-**Reviewing?** Start at **[docs/SOW3](docs/SOW3/)** — the engagement running now,
-to 10.12.2026. It also carries the [security report](docs/SOW3/security.md) and the
+**Reviewing?** Start at **[docs/SOW3](docs/SOW3/)** — the most recent engagement,
+11.11.2026 to 10.12.2026, which put the contracts on Mainnet. It also carries the
+[security report](docs/SOW3/security.md) and the
 [organiser interview script](docs/SOW3/interview-script.md).
 
 Each engagement grew the same contracts rather than starting new ones, and both
@@ -262,8 +263,8 @@ operations it claims, and hashes to the value published beside it.
 ## Roadmap
 
 Showup was built as a 30-day [Instawards](https://stellar.org) engagement with the
-Stellar Türkiye chapter, in four weeks. A second engagement followed it, and a
-third is running now. This README grows with all three — nothing that shipped ever
+Stellar Türkiye chapter, in four weeks. Two more followed it, the third closing
+on 10.12.2026. This README grows with all three — nothing that shipped ever
 disappears from the record.
 
 - [x] **Week 1** · four wallets via StellarWalletsKit, every failure mode in plain
@@ -299,7 +300,7 @@ disappears from the record.
       checked in, 20 XLM split among them, and two vouchers charged for the people
       they backed. [The record](docs/SOW2/deliverable-3.md).
 
-**Third engagement** — 11.11.2026 to 10.12.2026, in progress
+**Third engagement** — 11.11.2026 to 10.12.2026
 
 - [x] **A deposit nobody can strand** — `reclaim` lets a guest take their own
       deposit back 48 hours after the start time with no organizer and no admin in
@@ -330,7 +331,12 @@ disappears from the record.
 - [x] **A wallet for somebody who has never held one** — one tap generates a
       Stellar keypair in the browser, on Testnet only and enforced in the
       library rather than in a screen. [Why it stops there](docs/SOW3/deliverable-3.md).
-- [ ] **A real event with real deposits**, and the demo video of it.
+- [x] **The first event created the way an organiser creates one** — 08.12.2026,
+      through the site, from an ordinary single-key wallet with no CLI in it, for
+      **0.2193 XLM**. [What it cost and why](docs/SOW3/deliverable-3.md).
+- [ ] **An event with a guest list** — attendees staking their own XLM, run to
+      settlement, and the demo video of it. The mechanism is live and open to
+      anyone; what this waits on is a gathering, not code.
 
 ---
 
